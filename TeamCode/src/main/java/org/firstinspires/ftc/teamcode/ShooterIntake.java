@@ -1,18 +1,23 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+@Config
 @TeleOp(name = "ShooterIntake", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class ShooterIntake extends LinearOpMode {
-    private DcMotor intake;
-    private DcMotor intake1;
-    private DcMotor Outtake;
+    private DcMotor Fintake;
+    private DcMotor Bintake;
+    private DcMotorEx outtake;
 
-    private DcMotor Outtake1;
+    private DcMotorEx outtake2;
+
+    public static double p = 15;
+    public static double f = 10;
 
 
     //Put initialization of variables here
@@ -21,12 +26,15 @@ public class ShooterIntake extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         // Code here runs on initialization
-        intake = hardwareMap.get(DcMotor.class, "frontIntake");
-        intake1 = hardwareMap.get(DcMotor.class, "backIntake");
-        Outtake = hardwareMap.get(DcMotor.class, "outtake");
-        Outtake1 = hardwareMap.get(DcMotor.class, "outtake2");
+        Fintake = hardwareMap.get(DcMotor.class, "Fintake");
+        Bintake = hardwareMap.get(DcMotor.class, "Bintake");
+        outtake = hardwareMap.get(DcMotorEx.class, "outtake");
+        outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
 
-        Outtake1.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtake2.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+        outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
 
 
         //Insert hardware maps, directions and any other set up code here
@@ -37,48 +45,49 @@ public class ShooterIntake extends LinearOpMode {
 
         while(opModeIsActive()){
             if(gamepad1.a){
-                intake.setPower (1);
-                intake1.setPower(1);
+                Fintake.setPower (0.6);
+                Bintake.setPower(0.6);
             }
+
             if(gamepad1.x){
-                intake.setPower(0);
-                intake1.setPower(0);
-                Outtake.setPower(0);
-                Outtake1.setPower(0);
+                Fintake.setPower(0);
+                Bintake.setPower(0);
+               // outtake.setVelocity(0);
+                //outtake2.setVelocity(0);
             }
 
 
             if(gamepad1.dpad_down){
-                Outtake.setPower(0.31);
-                Outtake1.setPower(0.31);
-
+                outtake.setVelocity(700);
+                outtake2.setVelocity(1400);
 
             }
             if(gamepad1.dpad_left){
-                Outtake.setPower(0.32);
-                Outtake1.setPower(0.32);
+                outtake.setVelocity(1000);
+                outtake2.setVelocity(1000);
             }
             if(gamepad1.dpad_up){
-                Outtake.setPower(0.33);
-                Outtake1.setPower(0.33);
+                outtake.setVelocity(1000);
+                outtake2.setVelocity(1000);
             }
             if(gamepad1.dpad_right){
-                Outtake.setPower(0.3);
-                Outtake1.setPower(0.3);
+                outtake.setVelocity(1000);
+                outtake2.setVelocity(1000);
             }
             if(gamepad1.b){
-                intake.setPower (1);
-                intake1.setPower(-0.4);
+                Fintake.setPower (0.6);
+                Bintake.setPower(-0.6);
             }
             if(gamepad1.left_bumper){
-                Outtake.setPower(0.56);
-                Outtake1.setPower(0.56);
+                outtake.setVelocity(1000);
+                outtake2.setVelocity(1000);
             }
             if(gamepad1.right_bumper){
-                Outtake.setPower(0.58);
-                Outtake1.setPower(0.58);
+                outtake.setVelocity(1000);
+                outtake2.setVelocity(1000);
             }
-
+            telemetry.addData("Speed", outtake.getVelocity());
+            telemetry.update();
 
             //Code here loops after start is pressed, this is where most of your code will go
 
