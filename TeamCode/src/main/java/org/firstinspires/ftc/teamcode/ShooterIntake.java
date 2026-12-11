@@ -15,9 +15,6 @@ public class ShooterIntake extends LinearOpMode {
     private DcMotor Outtake1;
 
 
-
-
-
     //Put initialization of variables here
 
     @Override
@@ -29,7 +26,7 @@ public class ShooterIntake extends LinearOpMode {
         Outtake = hardwareMap.get(DcMotor.class, "outtake");
         Outtake1 = hardwareMap.get(DcMotor.class, "outtake2");
 
-        Outtake.setDirection(DcMotorSimple.Direction.REVERSE);
+        Outtake1.setDirection(DcMotorSimple.Direction.REVERSE);
 
 
         //Insert hardware maps, directions and any other set up code here
@@ -46,32 +43,40 @@ public class ShooterIntake extends LinearOpMode {
             if(gamepad1.x){
                 intake.setPower(0);
                 intake1.setPower(0);
-            }
-
-
-            if(gamepad1.dpadDownWasPressed()){
-                Outtake.setPower(0.4);
-                Outtake1.setPower(0.4);
-
-            } else{
                 Outtake.setPower(0);
                 Outtake1.setPower(0);
             }
-            if(gamepad1.dpadLeftWasPressed()){
-                Outtake.setPower(0.45);
-                Outtake1.setPower(0.45);
+
+
+            if(gamepad1.dpad_down){
+                Outtake.setPower(0.31);
+                Outtake1.setPower(0.31);
+
+
             }
-            if(gamepad1.dpadUpWasPressed()){
-                Outtake.setPower(0.5);
-                Outtake1.setPower(0.5);
+            if(gamepad1.dpad_left){
+                Outtake.setPower(0.32);
+                Outtake1.setPower(0.32);
             }
-            if(gamepad1.dpadRightWasPressed()){
-                Outtake.setPower(0.55);
-                Outtake1.setPower(0.55);
+            if(gamepad1.dpad_up){
+                Outtake.setPower(0.33);
+                Outtake1.setPower(0.33);
+            }
+            if(gamepad1.dpad_right){
+                Outtake.setPower(0.3);
+                Outtake1.setPower(0.3);
             }
             if(gamepad1.b){
                 intake.setPower (1);
-                intake1.setPower(-1);
+                intake1.setPower(-0.4);
+            }
+            if(gamepad1.left_bumper){
+                Outtake.setPower(0.56);
+                Outtake1.setPower(0.56);
+            }
+            if(gamepad1.right_bumper){
+                Outtake.setPower(0.58);
+                Outtake1.setPower(0.58);
             }
 
 
