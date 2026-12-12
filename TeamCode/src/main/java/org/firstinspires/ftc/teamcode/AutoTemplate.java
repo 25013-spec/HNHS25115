@@ -56,7 +56,7 @@ public class AutoTemplate extends LinearOpMode {
                 .splineTo(new Vector2d(-3, 43.5), Math.toRadians(190))
                 .splineTo(new Vector2d(-59,50), Math.toRadians(90))
                 .strafeTo(new Vector2d(-61,50 ))
-                .strafeTo(new Vector2d(-61,61))
+                .strafeTo(new Vector2d(-61,65))
                 .waitSeconds(1)
                 .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
                 .strafeTo(new Vector2d(-58, 21.9))
