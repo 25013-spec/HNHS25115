@@ -39,7 +39,7 @@ public class Senior3Tip {
                 .build();
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(61, 11, Math.toRadians(180)))
-                .waitSeconds(9)
+
                 .splineTo(new Vector2d(-3, 43.5), Math.toRadians(190))
                         .splineTo(new Vector2d(-59,50), Math.toRadians(90))
                         .strafeTo(new Vector2d(-61,50 ))

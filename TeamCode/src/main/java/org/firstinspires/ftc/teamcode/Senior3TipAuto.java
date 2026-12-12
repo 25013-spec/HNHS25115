@@ -19,13 +19,11 @@ import com.acmerobotics.roadrunner.SequentialAction;
 import com.acmerobotics.roadrunner.Vector2d;
 import com.acmerobotics.roadrunner.ftc.Actions;
 
-import org.firstinspires.ftc.teamcode.MecanumDrive;
-
 import java.util.Arrays;
 import java.util.function.Function;
 
 @Autonomous(name = "Senior 3 Tip", group = "Autonomous") //Change the name here to what you want to show on the driver station
-public class AutoTemplate extends LinearOpMode {
+public class Senior3TipAuto extends LinearOpMode {
     private AutoActions actions;
     private MecanumDrive drive;
     private Pose2d initialPose;
@@ -52,7 +50,6 @@ public class AutoTemplate extends LinearOpMode {
         Function<TrajectoryActionBuilder, Action> movement = (builder -> builder
 //                Put trajectory code from MeepMeep here
 //                e.g
-                .waitSeconds(9)
                 .splineTo(new Vector2d(-3, 43.5), Math.toRadians(190))
                 .splineTo(new Vector2d(-59,50), Math.toRadians(90))
                 .strafeTo(new Vector2d(-61,50 ))
