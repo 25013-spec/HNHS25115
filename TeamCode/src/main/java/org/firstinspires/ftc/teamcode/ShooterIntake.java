@@ -33,9 +33,6 @@ public class ShooterIntake extends LinearOpMode {
 
         outtake2.setDirection(DcMotorSimple.Direction.REVERSE);
 
-        outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
-        outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
-
 
         //Insert hardware maps, directions and any other set up code here
 
@@ -44,6 +41,10 @@ public class ShooterIntake extends LinearOpMode {
         //Code here run once when start is pressed
 
         while(opModeIsActive()){
+
+            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+            outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+
             if(gamepad1.a){
                 Fintake.setPower (0.6);
                 Bintake.setPower(0.6);
@@ -75,8 +76,9 @@ public class ShooterIntake extends LinearOpMode {
                 outtake2.setVelocity(1000);
             }
             if(gamepad1.b){
-                Fintake.setPower (0.6);
-                Bintake.setPower(-0.6);
+                Fintake.setPower(0.9);
+                Bintake.setPower(-0.8);
+
             }
             if(gamepad1.left_bumper){
                 outtake.setVelocity(1000);
