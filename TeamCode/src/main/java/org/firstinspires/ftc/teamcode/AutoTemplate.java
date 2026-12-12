@@ -35,7 +35,7 @@ public class AutoTemplate extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        initialPose = new Pose2d(0, 0, Math.toRadians(0)); //Sets the robots starting position
+        initialPose = new Pose2d(61, 11, Math.toRadians(180)); //Sets the robots starting position
 
         drive = new MecanumDrive(hardwareMap, initialPose);
         actions = new AutoActions(hardwareMap, drive);
