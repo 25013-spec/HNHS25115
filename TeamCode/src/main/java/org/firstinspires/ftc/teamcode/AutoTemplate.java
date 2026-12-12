@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.MecanumDrive;
 import java.util.Arrays;
 import java.util.function.Function;
 
-@Autonomous(name = "Template", group = "Autonomous") //Change the name here to what you want to show on the driver station
+@Autonomous(name = "Senior 3 Tip", group = "Autonomous") //Change the name here to what you want to show on the driver station
 public class AutoTemplate extends LinearOpMode {
     private AutoActions actions;
     private MecanumDrive drive;
