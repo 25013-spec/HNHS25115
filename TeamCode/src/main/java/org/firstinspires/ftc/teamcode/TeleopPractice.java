@@ -111,12 +111,16 @@ public class TeleopPractice extends LinearOpMode {
 
 
             if (gamepad1.b) {
-                Bintake.setPower(0.2);
+                Bintake.setPower(0.5);
                 Fintake.setPower(0.7);
             }
             if(gamepad1.a){
                 Bintake.setPower(-1);
                 Fintake.setPower(0.6);
+            }
+            if (gamepad1.y) {
+                Bintake.setPower(-1);
+                Fintake.setPower(-1);
             }
 
 
