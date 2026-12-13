@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -19,11 +21,21 @@ public class ShooterIntake extends LinearOpMode {
     public static double p = 15;
     public static double f = 10;
 
+    public static double speed1;
+
+
+    double targetSpeed1 = 0;
+    double targetSpeed2 = 0;
+
+    FtcDashboard dashboard;
+    TelemetryPacket packet;
+
 
     //Put initialization of variables here
 
     @Override
     public void runOpMode() throws InterruptedException {
+        dashboard = FtcDashboard.getInstance();
 
         // Code here runs on initialization
         Fintake = hardwareMap.get(DcMotor.class, "Fintake");
@@ -42,8 +54,16 @@ public class ShooterIntake extends LinearOpMode {
 
         while(opModeIsActive()){
 
+            packet = new TelemetryPacket();
+
             outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
             outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+
+            packet.put("CurrentSpeed1", outtake.getVelocity());
+            packet.put("targetSpeed1", targetSpeed1);
+            packet.put("CurrentSpeed2", outtake2.getVelocity());
+            packet.put("targetSpeed2", targetSpeed2);
+            dashboard.sendTelemetryPacket(packet);
 
             if(gamepad1.a){
                 Fintake.setPower (0.6);
@@ -59,35 +79,38 @@ public class ShooterIntake extends LinearOpMode {
 
 
             if(gamepad1.dpad_down){
-                outtake.setVelocity(700);
-                outtake2.setVelocity(1400);
+                targetSpeed1 = 700;
+                targetSpeed2 = speed1;
 
             }
             if(gamepad1.dpad_left){
-                outtake.setVelocity(1000);
-                outtake2.setVelocity(1000);
+                targetSpeed1 = 1000;
+                targetSpeed2 = 1000;
             }
             if(gamepad1.dpad_up){
-                outtake.setVelocity(1000);
-                outtake2.setVelocity(1000);
+                targetSpeed1 = 1000;
+                targetSpeed2 = 1000;
             }
             if(gamepad1.dpad_right){
-                outtake.setVelocity(1000);
-                outtake2.setVelocity(1000);
+                targetSpeed1 = 1000;
+                targetSpeed2 = 1000;
             }
             if(gamepad1.b){
-                Fintake.setPower(0.9);
-                Bintake.setPower(-0.8);
+                Fintake.setPower(1);
+                Bintake.setPower(-1);
 
             }
             if(gamepad1.left_bumper){
-                outtake.setVelocity(1000);
-                outtake2.setVelocity(1000);
+                targetSpeed1 = 1000;
+                targetSpeed2 = 1000;
             }
             if(gamepad1.right_bumper){
-                outtake.setVelocity(1000);
-                outtake2.setVelocity(1000);
+                targetSpeed1 = 1000;
+                targetSpeed2 = 1000;
             }
+
+            outtake.setVelocity(targetSpeed1);
+            outtake2.setVelocity(targetSpeed2);
             telemetry.addData("Speed", outtake.getVelocity());
             telemetry.update();
 
