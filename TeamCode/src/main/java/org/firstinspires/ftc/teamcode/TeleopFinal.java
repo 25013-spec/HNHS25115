@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "25115Teleop", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopFinal extends LinearOpMode {
 
-    private DcMotor outtake;
+    private DcMotor outtake2;
     private DcMotor Bintake;
     private DcMotor Fintake;
 
@@ -32,7 +32,7 @@ public class TeleopFinal extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
 
-        outtake = hardwareMap.get(DcMotor.class, "outtake");
+        outtake2 = hardwareMap.get(DcMotor.class, "outtake");
 
         Al = hardwareMap.get(Servo.class, "Al");
         Ar = hardwareMap.get(Servo.class, "Ar");
@@ -49,7 +49,7 @@ public class TeleopFinal extends LinearOpMode {
         Bl.setDirection(DcMotor.Direction.REVERSE);
 
         Bintake.setDirection(DcMotor.Direction.REVERSE);
-        outtake.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtake2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         Br.setDirection(DcMotorSimple.Direction.REVERSE);
 
@@ -90,10 +90,10 @@ public class TeleopFinal extends LinearOpMode {
 
 
             if (gamepad2.dpad_up) {
-                outtake.setPower(1);
+                outtake2.setPower(1);
             }
             if (gamepad2.x) {
-                outtake.setPower(0);
+                outtake2.setPower(0);
                 Bintake.setPower(0);
                 Fintake.setPower(0);
 
@@ -106,7 +106,7 @@ public class TeleopFinal extends LinearOpMode {
 
 
             if (gamepad2.b) {
-                Bintake.setPower(0.2);
+                Bintake.setPower(1);
                 Fintake.setPower(0.7);
             }
             if(gamepad2.a){
@@ -115,11 +115,11 @@ public class TeleopFinal extends LinearOpMode {
             }
 
 
-            if (gamepad1.dpad_up) {
+            if (gamepad1.dpad_down) {
                 Al.setPosition(0);
                 Ar.setPosition(1);
             }
-            if (gamepad1.dpad_down) {
+            if (gamepad1.dpad_up) {
                 Al.setPosition(1);
                 Ar.setPosition(0);
             }

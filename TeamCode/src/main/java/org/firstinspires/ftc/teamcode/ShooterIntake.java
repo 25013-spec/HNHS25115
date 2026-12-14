@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
+import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,6 +19,10 @@ public class ShooterIntake extends LinearOpMode {
 
     public static double p = 15;
     public static double f = 10;
+    public static double speed;
+
+    private FtcDashboard dashboard;
+    private TelemetryPacket packet;
 
 
     //Put initialization of variables here
@@ -25,6 +31,8 @@ public class ShooterIntake extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         // Code here runs on initialization
+
+        dashboard = FtcDashboard.getInstance();
         Fintake = hardwareMap.get(DcMotor.class, "Fintake");
         Bintake = hardwareMap.get(DcMotor.class, "Bintake");
         outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
@@ -42,6 +50,8 @@ public class ShooterIntake extends LinearOpMode {
         //Code here run once when start is pressed
 
         while(opModeIsActive()){
+            packet = new TelemetryPacket();
+
             if(gamepad1.a){
                 Fintake.setPower (0.6);
                 Bintake.setPower(0.6);
@@ -51,26 +61,26 @@ public class ShooterIntake extends LinearOpMode {
                 Fintake.setPower(0);
                 Bintake.setPower(0);
                // outtake.setVelocity(0);
-                //outtake2.setVelocity(0);
+                //speed =0);
             }
 
 
             if(gamepad1.dpad_down){
 
-                outtake2.setVelocity(1400);
+                speed =1400;
 
             }
             if(gamepad1.dpad_left){
 
-                outtake2.setVelocity(1000);
+                speed =1000;
             }
             if(gamepad1.dpad_up){
 
-                outtake2.setVelocity(1000);
+                speed =1000;
             }
             if(gamepad1.dpad_right){
 
-                outtake2.setVelocity(1000);
+                speed =1000;
             }
             if(gamepad1.b){
                 Fintake.setPower (0.6);
@@ -78,12 +88,17 @@ public class ShooterIntake extends LinearOpMode {
             }
             if(gamepad1.left_bumper){
 
-                outtake2.setVelocity(1000);
+                speed =1000;
             }
             if(gamepad1.right_bumper){
 
-                outtake2.setVelocity(1000);
+                speed =1000;
             }
+
+            outtake2.setVelocity(speed);
+            packet.put("targetSpeed", speed);
+            packet.put("currentSpeed", outtake2.getVelocity());
+            dashboard.sendTelemetryPacket(packet);
             telemetry.addData("Speed", outtake2.getVelocity());
             telemetry.update();
 
