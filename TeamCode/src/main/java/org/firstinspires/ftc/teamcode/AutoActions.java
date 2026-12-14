@@ -62,6 +62,7 @@ public class AutoActions{
 
 
         Bintake.setDirection(DcMotor.Direction.REVERSE);
+
         outtake2.setDirection(DcMotorSimple.Direction.REVERSE);
 
         outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
