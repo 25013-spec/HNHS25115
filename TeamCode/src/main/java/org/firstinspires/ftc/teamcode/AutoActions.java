@@ -41,9 +41,9 @@ public class AutoActions{
     private DcMotor Fl;
     private DcMotor Fr;
 
-    public double p= 19;
+    public double p= 126;
 
-    public double f= 11;
+    public double f= 15.7;
 
 
     public AutoActions(HardwareMap hardwareMap, MecanumDrive mecanumDrive) {
@@ -120,7 +120,7 @@ public class AutoActions{
         return false;
     };
     public Action outtakeOn = packet ->{
-        outtake2.setVelocity(2000);
+        outtake2.setVelocity(1600);
         return false;
     };
     public Action outtakeOff = packet ->{
