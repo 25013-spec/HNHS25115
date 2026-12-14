@@ -22,8 +22,8 @@ import com.acmerobotics.roadrunner.ftc.Actions;
 import java.util.Arrays;
 import java.util.function.Function;
 
-@Autonomous(name = "Senior 3 Tip", group = "Autonomous") //Change the name here to what you want to show on the driver station
-public class Senior3TipAuto extends LinearOpMode {
+@Autonomous(name = "SecondShotAuto", group = "Autonomous") //Change the name here to what you want to show on the driver station
+public class SecondShotAuto extends LinearOpMode {
     private AutoActions actions;
     private MecanumDrive drive;
     private Pose2d initialPose;
@@ -47,14 +47,50 @@ public class Senior3TipAuto extends LinearOpMode {
         accelExample = new ProfileAccelConstraint(-30, 30); //Sets the max acceleration inches/s^2
 
         //Create trajectories here
-        Function<TrajectoryActionBuilder, Action> movement = (builder -> builder
+        Function<TrajectoryActionBuilder, Action> movement1 = (builder -> builder
 //                Put trajectory code from MeepMeep here
 //                e.g
+
+                .waitSeconds(1.5)
                 .splineTo(new Vector2d(-3, 43.5), Math.toRadians(190))
                 .splineTo(new Vector2d(-59,50), Math.toRadians(90))
                 .strafeTo(new Vector2d(-61,50 ))
                 .strafeTo(new Vector2d(-61,65))
                 .waitSeconds(1)
+                .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
+                .strafeTo(new Vector2d(-58, 21.9))
+                .waitSeconds(3)
+                .splineTo(new Vector2d(35, 20), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(21.7,51.9), Math.toRadians(70))
+                .waitSeconds(1)
+
+
+                .build());
+
+        Function<TrajectoryActionBuilder, Action> movement2 = (builder -> builder
+//                Put trajectory code from MeepMeep here
+//                e.g
+
+                .splineTo(new Vector2d(-59,50), Math.toRadians(90))
+                .strafeTo(new Vector2d(-61,50 ))
+                .strafeTo(new Vector2d(-61,65))
+                .waitSeconds(1)
+                .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
+                .strafeTo(new Vector2d(-58, 21.9))
+                .waitSeconds(3)
+                .splineTo(new Vector2d(35, 20), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(21.7,51.9), Math.toRadians(70))
+                .waitSeconds(1)
+
+
+                .build());
+
+        Function<TrajectoryActionBuilder, Action> movement3 = (builder -> builder
+//                Put trajectory code from MeepMeep here
+//                e.g
+
+
+                .waitSeconds(1.5)
                 .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
                 .strafeTo(new Vector2d(-58, 21.9))
                 .waitSeconds(3)
@@ -75,8 +111,14 @@ public class Senior3TipAuto extends LinearOpMode {
                 new ParallelAction( //Actions in parallel run at the same time e.g movement and sensing
                         new SequentialAction( //Actions in sequence run one after another
 
-                                actions.newMovement(movement),
-                                actions.exampleAction
+                                actions.outtakeOn,
+                                actions.IntakeS,
+                                actions.newMovement(movement1),
+                                actions.Intake,
+                                actions.newMovement(movement2),
+                                actions.IntakeS,
+                                actions.newMovement(movement3)
+
                         )
                 )
         );

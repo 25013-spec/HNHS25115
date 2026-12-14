@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
-@TeleOp(name = "25115Teleop", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
+@TeleOp(name = "TeleopPractice", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopPractice extends LinearOpMode {
     private DcMotor outtake;
     private DcMotor outtake2;

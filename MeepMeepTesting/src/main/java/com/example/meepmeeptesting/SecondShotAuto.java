@@ -20,7 +20,7 @@ import javax.imageio.ImageIO;
 //                .strafeTo(new Vector2d(0,-50))  //Moves to a field coordinate whilst maintaining the same heading
 //                .strafeToLinearHeading(new Vector2d(50,40), Math.toRadians(-45))  //Moves in a straight to a coordinate and changes its heading simultaneously
 
-public class Senior3Tip {
+public class SecondShotAuto {
     public static void main(String[] args) {
         MeepMeep meepMeep = new MeepMeep(800);
         String imagePath = "/Users/anthonyandrews/Downloads/BioBuzzMap.png";
