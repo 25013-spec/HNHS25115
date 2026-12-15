@@ -19,7 +19,7 @@ public class ShooterIntake extends LinearOpMode {
 
     public static double p = 15;
     public static double f = 10;
-    public static double speed;
+    public static double targetSpeed;
 
     private FtcDashboard dashboard;
     private TelemetryPacket packet;
@@ -51,10 +51,11 @@ public class ShooterIntake extends LinearOpMode {
 
         while(opModeIsActive()){
             packet = new TelemetryPacket();
+            outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
 
             if(gamepad1.a){
-                Fintake.setPower (0.6);
-                Bintake.setPower(0.6);
+                Fintake.setPower (0.8);
+                Bintake.setPower(1);
             }
 
             if(gamepad1.x){
@@ -64,39 +65,13 @@ public class ShooterIntake extends LinearOpMode {
                 //speed =0);
             }
 
-
-            if(gamepad1.dpad_down){
-
-                speed =1400;
-
-            }
-            if(gamepad1.dpad_left){
-
-                speed =1000;
-            }
-            if(gamepad1.dpad_up){
-
-                speed =1000;
-            }
-            if(gamepad1.dpad_right){
-
-                speed =1000;
-            }
             if(gamepad1.b){
-                Fintake.setPower (0.6);
-                Bintake.setPower(-0.6);
-            }
-            if(gamepad1.left_bumper){
-
-                speed =1000;
-            }
-            if(gamepad1.right_bumper){
-
-                speed =1000;
+                Fintake.setPower (1);
+                Bintake.setPower(-1);
             }
 
-            outtake2.setVelocity(speed);
-            packet.put("targetSpeed", speed);
+            outtake2.setVelocity(targetSpeed);
+            packet.put("targetSpeed", targetSpeed);
             packet.put("currentSpeed", outtake2.getVelocity());
             dashboard.sendTelemetryPacket(packet);
             telemetry.addData("Speed", outtake2.getVelocity());

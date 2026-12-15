@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 @TeleOp(name = "25115Teleop", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopFinal extends LinearOpMode {
 
-    private DcMotor outtake2;
+    private DcMotor outtake;
     private DcMotor Bintake;
     private DcMotor Fintake;
 
@@ -32,7 +32,7 @@ public class TeleopFinal extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
 
-        outtake2 = hardwareMap.get(DcMotor.class, "outtake");
+        outtake = hardwareMap.get(DcMotor.class, "outtake2");
 
         Al = hardwareMap.get(Servo.class, "Al");
         Ar = hardwareMap.get(Servo.class, "Ar");
@@ -49,7 +49,7 @@ public class TeleopFinal extends LinearOpMode {
         Bl.setDirection(DcMotor.Direction.REVERSE);
 
         Bintake.setDirection(DcMotor.Direction.REVERSE);
-        outtake2.setDirection(DcMotorSimple.Direction.REVERSE);
+        outtake.setDirection(DcMotorSimple.Direction.REVERSE);
 
         Br.setDirection(DcMotorSimple.Direction.REVERSE);
 
@@ -90,10 +90,10 @@ public class TeleopFinal extends LinearOpMode {
 
 
             if (gamepad2.dpad_up) {
-                outtake2.setPower(1);
+                outtake.setPower(1);
             }
             if (gamepad2.x) {
-                outtake2.setPower(0);
+                outtake.setPower(0);
                 Bintake.setPower(0);
                 Fintake.setPower(0);
 
@@ -113,7 +113,10 @@ public class TeleopFinal extends LinearOpMode {
                 Bintake.setPower(-1);
                 Fintake.setPower(0.6);
             }
-
+            if(gamepad2.y){
+                Bintake.setPower(-1);
+                Fintake.setPower(-1);
+            }
 
             if (gamepad1.dpad_down) {
                 Al.setPosition(0);
