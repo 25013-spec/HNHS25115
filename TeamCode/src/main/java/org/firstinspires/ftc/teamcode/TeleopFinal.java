@@ -3,13 +3,17 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+
+
 
 @TeleOp(name = "25115Teleop", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopFinal extends LinearOpMode {
 
-    private DcMotor outtake;
+    private DcMotorEx outtake;
     private DcMotor Bintake;
     private DcMotor Fintake;
 
@@ -23,8 +27,14 @@ public class TeleopFinal extends LinearOpMode {
     public double rotation;
     public double strafe;
 
+    public static double p = 60;
+    public static double f = 15;
+    public static double targetSpeed;
 
-
+    double FlPower = 0;
+    double FrPower = 0;
+    double BlPower = 0;
+    double BrPower = 0;
 
     //Put initialization of variables here
 
@@ -32,7 +42,7 @@ public class TeleopFinal extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
 
-        outtake = hardwareMap.get(DcMotor.class, "outtake2");
+        outtake = hardwareMap.get(DcMotorEx.class, "outtake2");
 
         Al = hardwareMap.get(Servo.class, "Al");
         Ar = hardwareMap.get(Servo.class, "Ar");
@@ -61,7 +71,7 @@ public class TeleopFinal extends LinearOpMode {
 
         Bintake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-
+        outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
 
         // Code here runs on initialization
 
@@ -73,14 +83,16 @@ public class TeleopFinal extends LinearOpMode {
 
         while(opModeIsActive()) {
 
+            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+
             forwards = gamepad1.left_stick_y;
             strafe = gamepad1.left_stick_x;
             rotation = gamepad1.right_stick_x;
 
-            double FlPower = (forwards - rotation - strafe);
-            double FrPower = (forwards + rotation + strafe);
-            double BlPower = (forwards - rotation + strafe);
-            double BrPower = (forwards + rotation - strafe);
+            FlPower = (forwards - rotation - strafe);
+            FrPower = (forwards + rotation + strafe);
+            BlPower = (forwards - rotation + strafe);
+            BrPower = (forwards + rotation - strafe);
 
             telemetry.addData("Bl power", BlPower);
             telemetry.addData("Fl power", FlPower);
@@ -89,35 +101,39 @@ public class TeleopFinal extends LinearOpMode {
             telemetry.update();
 
 
-            if (gamepad2.dpad_up) {
-                outtake.setPower(1);
+
             }
             if (gamepad2.x) {
-                outtake.setPower(0);
                 Bintake.setPower(0);
                 Fintake.setPower(0);
 
             }
+
             Fl.setPower(FlPower);
             Bl.setPower(BlPower);
             Br.setPower(BrPower);
             Fr.setPower(FrPower);
 
-
+        if (gamepad2.left_bumper) {
+            outtake.setVelocity(0);
+        }
 
             if (gamepad2.b) {
                 Bintake.setPower(1);
-                Fintake.setPower(0.7);
+                Fintake.setPower(1);
             }
             if(gamepad2.a){
                 Bintake.setPower(-1);
-                Fintake.setPower(0.6);
+                Fintake.setPower(0.8);
             }
             if(gamepad2.y){
                 Bintake.setPower(-1);
                 Fintake.setPower(-1);
             }
-
+            if(gamepad1.y){
+                Bintake.setPower(-1);
+                Fintake.setPower(-1);
+            }
             if (gamepad1.dpad_down) {
                 Al.setPosition(0);
                 Ar.setPosition(1);
@@ -126,6 +142,13 @@ public class TeleopFinal extends LinearOpMode {
                 Al.setPosition(1);
                 Ar.setPosition(0);
             }
+
+            if (gamepad2.dpad_down) {
+                outtake.setVelocity(2000);
+            }
+
+
+
             //Code here loops after start is pressed, this is where most of your code will go
         }
     }
