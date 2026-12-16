@@ -152,6 +152,5 @@ public class TeleopFinal extends LinearOpMode {
             //Code here loops after start is pressed, this is where most of your code will go
         }
     }
-}
 
 
