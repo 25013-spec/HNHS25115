@@ -38,19 +38,22 @@ public class SoloAuto {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-61, 18, Math.toRadians(0)))
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-61, 14, Math.toRadians(0)))
                 .waitSeconds(4) // shoot now
                 .splineTo(new Vector2d(-61, 55), Math.toRadians(95))
                 .strafeToLinearHeading(new Vector2d(-61, 61), Math.toRadians(90))
                 .waitSeconds(1)
-                .strafeToLinearHeading(new Vector2d(54, 30), Math.toRadians(208))
+                .strafeToLinearHeading(new Vector2d(40, 30), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
                 .waitSeconds(3) // shoot not
                 .splineTo(new Vector2d(50, 22), Math.toRadians(0))
                 .strafeTo(new Vector2d(60, 22))
                 .waitSeconds(1.5)
-                .strafeTo(new Vector2d(50, 22))
-                .strafeToLinearHeading(new Vector2d(54, 30), Math.toRadians(208))
+                .strafeTo(new Vector2d(40, 22))
+                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
                 .waitSeconds(3)
+                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
                 .strafeToLinearHeading(new Vector2d(45, 55), Math.toRadians(100))
                 .build());
 

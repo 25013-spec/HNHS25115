@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.AngularVelConstraint;
 import com.acmerobotics.roadrunner.MinVelConstraint;
 import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.ProfileAccelConstraint;
+import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TrajectoryActionBuilder;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.VelConstraint;
@@ -22,8 +23,8 @@ import com.acmerobotics.roadrunner.ftc.Actions;
 import java.util.Arrays;
 import java.util.function.Function;
 
-@Autonomous(name = "SecondShotAuto", group = "Autonomous") //Change the name here to what you want to show on the driver station
-public class SecondShotAuto extends LinearOpMode {
+@Autonomous(name = "SoloAuto", group = "Autonomous") //Change the name here to what you want to show on the driver station
+public class SoloAuto extends LinearOpMode {
     private AutoActions actions;
     private MecanumDrive drive;
     private Pose2d initialPose;
@@ -33,7 +34,7 @@ public class SecondShotAuto extends LinearOpMode {
 
     @Override
     public void runOpMode() throws InterruptedException {
-        initialPose = new Pose2d(61, 11, Math.toRadians(180)); //Sets the robots starting position
+        initialPose = new Pose2d(-61, 14, Math.toRadians(0)); //Sets the robots starting position
 
         drive = new MecanumDrive(hardwareMap, initialPose);
         actions = new AutoActions(hardwareMap, drive);
@@ -51,18 +52,8 @@ public class SecondShotAuto extends LinearOpMode {
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-                .waitSeconds(1.5)
-                .splineTo(new Vector2d(-3, 43.5), Math.toRadians(190))
-                .splineTo(new Vector2d(-59,50), Math.toRadians(90))
-                .strafeTo(new Vector2d(-61,50 ))
-                .strafeTo(new Vector2d(-61,65))
-                .waitSeconds(1)
-                .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
-                .strafeTo(new Vector2d(-58, 21.9))
-                .waitSeconds(3)
-                .splineTo(new Vector2d(35, 20), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(21.7,51.9), Math.toRadians(70))
-                .waitSeconds(1)
+                .waitSeconds(2) // shoot now
+                .splineTo(new Vector2d(-61, 55), Math.toRadians(95))
 
 
                 .build());
@@ -71,16 +62,12 @@ public class SecondShotAuto extends LinearOpMode {
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-                .splineTo(new Vector2d(-59,50), Math.toRadians(90))
-                .strafeTo(new Vector2d(-61,50 ))
-                .strafeTo(new Vector2d(-61,65))
+                .strafeToLinearHeading(new Vector2d(-65, 61), Math.toRadians(90))
                 .waitSeconds(1)
-                .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
-                .strafeTo(new Vector2d(-58, 21.9))
-                .waitSeconds(3)
-                .splineTo(new Vector2d(35, 20), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(21.7,51.9), Math.toRadians(70))
-                .waitSeconds(1)
+                .strafeToLinearHeading(new Vector2d(40, 30), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
+
 
 
                 .build());
@@ -90,16 +77,29 @@ public class SecondShotAuto extends LinearOpMode {
 //                e.g
 
 
-                .waitSeconds(1.5)
-                .strafeToLinearHeading(new Vector2d(-44.2, 21.9), Math.toRadians(350))
-                .strafeTo(new Vector2d(-58, 21.9))
-                .waitSeconds(3)
-                .splineTo(new Vector2d(35, 20), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(21.7,51.9), Math.toRadians(70))
+
+                .splineTo(new Vector2d(50, 22), Math.toRadians(0))
+                .strafeTo(new Vector2d(60, 22))
                 .waitSeconds(1)
+                .strafeTo(new Vector2d(40, 22))
+                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
 
 
                 .build());
+
+        Function<TrajectoryActionBuilder, Action> movement4 = (builder -> builder
+//                Put trajectory code from MeepMeep here
+//                e.g
+
+
+
+
+                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(45, 55), Math.toRadians(100))
+
+
+                .build());
+
 
 
         waitForStart();
@@ -112,12 +112,20 @@ public class SecondShotAuto extends LinearOpMode {
                         new SequentialAction( //Actions in sequence run one after another
 
                                 actions.outtakeOn,
+                                new SleepAction(3), // outtake speed up
                                 actions.IntakeS,
                                 actions.newMovement(movement1),
-                                actions.Intake,
+                                actions.Intake, // spike mark
                                 actions.newMovement(movement2),
                                 actions.IntakeS,
-                                actions.newMovement(movement3)
+                                actions.flowerArmD,
+                                new SleepAction(2), // shoot
+                                actions.flowerArmD,
+                                actions.Intake,
+                                actions.newMovement(movement3),
+                                new SleepAction(2),
+                                actions.newMovement(movement4)
+
 
                         )
                 )
