@@ -47,7 +47,7 @@ public class TeleopFinal extends LinearOpMode {
         Al = hardwareMap.get(Servo.class, "Al");
         Ar = hardwareMap.get(Servo.class, "Ar");
 
-        Fl = hardwareMap.get(DcMotor.class, "Fl" );
+        Fl = hardwareMap.get(DcMotor.class, "Fl");
         Bl = hardwareMap.get(DcMotor.class, "Bl");
         Fr = hardwareMap.get(DcMotor.class, "Fr");
         Br = hardwareMap.get(DcMotor.class, "Br");
@@ -71,7 +71,7 @@ public class TeleopFinal extends LinearOpMode {
 
         Bintake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+        outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, f));
 
         // Code here runs on initialization
 
@@ -81,9 +81,9 @@ public class TeleopFinal extends LinearOpMode {
 
         //Code here run once when start is pressed
 
-        while(opModeIsActive()) {
+        while (opModeIsActive()) {
 
-            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
+            outtake.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p, 0, 0, f));
 
             forwards = gamepad1.left_stick_y;
             strafe = gamepad1.left_stick_x;
@@ -101,8 +101,6 @@ public class TeleopFinal extends LinearOpMode {
             telemetry.update();
 
 
-
-            }
             if (gamepad2.x) {
                 Bintake.setPower(0);
                 Fintake.setPower(0);
@@ -114,23 +112,23 @@ public class TeleopFinal extends LinearOpMode {
             Br.setPower(BrPower);
             Fr.setPower(FrPower);
 
-        if (gamepad2.left_bumper) {
-            outtake.setVelocity(0);
-        }
+            if (gamepad2.left_bumper) {
+                outtake.setVelocity(0);
+            }
 
             if (gamepad2.b) {
                 Bintake.setPower(1);
                 Fintake.setPower(1);
             }
-            if(gamepad2.a){
+            if (gamepad2.a) {
                 Bintake.setPower(-1);
                 Fintake.setPower(0.8);
             }
-            if(gamepad2.y){
+            if (gamepad2.y) {
                 Bintake.setPower(-1);
                 Fintake.setPower(-1);
             }
-            if(gamepad1.y){
+            if (gamepad1.y) {
                 Bintake.setPower(-1);
                 Fintake.setPower(-1);
             }
@@ -148,9 +146,9 @@ public class TeleopFinal extends LinearOpMode {
             }
 
 
-
             //Code here loops after start is pressed, this is where most of your code will go
         }
     }
+}
 
 
