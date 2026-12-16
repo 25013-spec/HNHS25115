@@ -1,3 +1,5 @@
+package org.firstinspires.ftc.teamcode;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -7,7 +9,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
-@TeleOp(name = "TeleopSingle", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
+@TeleOp(name = "org.firstinspires.ftc.teamcode.TeleopSingle", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopSingle extends LinearOpMode {
 
     private DcMotorEx outtake;
