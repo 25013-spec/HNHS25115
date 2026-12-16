@@ -124,6 +124,11 @@ public class TeleopFinal extends LinearOpMode {
                 Bintake.setPower(-1);
                 Fintake.setPower(0.8);
             }
+            if (gamepad1.a) {
+                Bintake.setPower(-1);
+                Fintake.setPower(0.8);
+            }
+
             if (gamepad2.y) {
                 Bintake.setPower(-1);
                 Fintake.setPower(-1);
