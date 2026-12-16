@@ -116,7 +116,7 @@ public class AutoActions{
         return false;
     };
     public Action IntakeS = packet ->{
-        Bintake.setPower(0.5);
+        Bintake.setPower(1);
         Fintake.setPower(0.8);
         return false;
     };

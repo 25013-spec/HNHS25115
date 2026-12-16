@@ -28,8 +28,8 @@ public class SoloAuto extends LinearOpMode {
     private AutoActions actions;
     private MecanumDrive drive;
     private Pose2d initialPose;
-    private VelConstraint speedExample;
-    private AccelConstraint accelExample;
+    private VelConstraint FastSpeed;
+    private AccelConstraint FastAccel;
     TelemetryPacket packet = new TelemetryPacket();
 
     @Override
@@ -40,12 +40,12 @@ public class SoloAuto extends LinearOpMode {
         actions = new AutoActions(hardwareMap, drive);
 
         //Sets roadrunner movement parameters
-        speedExample = new MinVelConstraint(Arrays.asList(
-                new TranslationalVelConstraint(30), //Sets the max linear speed (inches/s)
+        FastSpeed = new MinVelConstraint(Arrays.asList(
+                new TranslationalVelConstraint(20), //Sets the max linear speed (inches/s)
                 new AngularVelConstraint(Math.toRadians(180)) //Sets the turning speed (rad/s)
         ));
 
-        accelExample = new ProfileAccelConstraint(-30, 30); //Sets the max acceleration inches/s^2
+        FastAccel = new ProfileAccelConstraint(-20, 20); //Sets the max acceleration inches/s^2
 
         //Create trajectories here
         Function<TrajectoryActionBuilder, Action> movement1 = (builder -> builder
@@ -53,7 +53,7 @@ public class SoloAuto extends LinearOpMode {
 //                e.g
 
                 .waitSeconds(2) // shoot now
-                .splineTo(new Vector2d(-61, 55), Math.toRadians(95))
+                .splineTo(new Vector2d(-63, 55), Math.toRadians(95), FastSpeed,FastAccel)
 
 
                 .build());
@@ -62,11 +62,12 @@ public class SoloAuto extends LinearOpMode {
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-                .strafeToLinearHeading(new Vector2d(-65, 61), Math.toRadians(90))
+                .strafeToLinearHeading(new Vector2d(-65, 61), Math.toRadians(90), FastSpeed,FastAccel)
                 .waitSeconds(1)
-                .strafeToLinearHeading(new Vector2d(40, 30), Math.toRadians(180))
-                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
-                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(-56,52), Math.toRadians(180))
+                .setTangent(0)
+                .strafeToLinearHeading(new Vector2d(15, 50), Math.toRadians(-20))
+                .strafeToLinearHeading(new Vector2d(63, 9), Math.toRadians(180))
 
 
 
@@ -78,11 +79,11 @@ public class SoloAuto extends LinearOpMode {
 
 
 
-                .splineTo(new Vector2d(50, 22), Math.toRadians(0))
-                .strafeTo(new Vector2d(60, 22))
+                .splineTo(new Vector2d(50, 25), Math.toRadians(0), FastSpeed,FastAccel)
+                .strafeTo(new Vector2d(62, 25), FastSpeed,FastAccel)
                 .waitSeconds(1)
-                .strafeTo(new Vector2d(40, 22))
-                .strafeToLinearHeading(new Vector2d(61, 9), Math.toRadians(180))
+                .strafeTo(new Vector2d(40, 22), FastSpeed,FastAccel)
+                .strafeToLinearHeading(new Vector2d(63, 9), Math.toRadians(180), FastSpeed,FastAccel)
 
 
                 .build());
@@ -94,8 +95,8 @@ public class SoloAuto extends LinearOpMode {
 
 
 
-                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180))
-                .strafeToLinearHeading(new Vector2d(45, 55), Math.toRadians(100))
+                .strafeToLinearHeading(new Vector2d(50, 9), Math.toRadians(180), FastSpeed,FastAccel)
+                .strafeToLinearHeading(new Vector2d(45, 55), Math.toRadians(100), FastSpeed,FastAccel)
 
 
                 .build());
@@ -112,10 +113,11 @@ public class SoloAuto extends LinearOpMode {
                         new SequentialAction( //Actions in sequence run one after another
 
                                 actions.outtakeOn,
-                                new SleepAction(3), // outtake speed up
+                                new SleepAction(3.5), // outtake speed up
                                 actions.IntakeS,
+                                new SleepAction(1.5),
+                                actions.Intake,
                                 actions.newMovement(movement1),
-                                actions.Intake, // spike mark
                                 actions.newMovement(movement2),
                                 actions.IntakeS,
                                 actions.flowerArmD,
