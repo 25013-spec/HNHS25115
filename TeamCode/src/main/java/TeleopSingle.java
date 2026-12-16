@@ -7,7 +7,7 @@ import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 
 
-@TeleOp(name = "25115Teleop", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
+@TeleOp(name = "TeleopSingle", group = "Linear Opmode") //Change the name here to what you want to show on the driver station
 public class TeleopSingle extends LinearOpMode {
 
     private DcMotorEx outtake;
