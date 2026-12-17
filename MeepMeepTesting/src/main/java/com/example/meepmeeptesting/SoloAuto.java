@@ -40,13 +40,12 @@ public class SoloAuto {
 
         myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(-61, 14, Math.toRadians(0)))
                 .waitSeconds(4) // shoot now
-                .splineTo(new Vector2d(-63, 55), Math.toRadians(95))
+                .strafeToLinearHeading(new Vector2d(-45, 55), Math.toRadians(90))
                 .strafeToLinearHeading(new Vector2d(-63, 61), Math.toRadians(90))
                 .waitSeconds(1)
                 .strafeToLinearHeading(new Vector2d(-56,52), Math.toRadians(180))
-                .setTangent(0)
                 .strafeToLinearHeading(new Vector2d(15, 50), Math.toRadians(-20))
-                .strafeToLinearHeading(new Vector2d(63, 9), Math.toRadians(180))
+                .strafeToLinearHeading(new Vector2d(60, 35), Math.toRadians(205))
                 .waitSeconds(3) // shoot not
                 .splineTo(new Vector2d(50, 22), Math.toRadians(0))
                 .strafeTo(new Vector2d(60, 22))

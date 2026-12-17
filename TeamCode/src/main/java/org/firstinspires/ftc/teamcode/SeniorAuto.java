@@ -7,6 +7,7 @@ import com.acmerobotics.roadrunner.AngularVelConstraint;
 import com.acmerobotics.roadrunner.MinVelConstraint;
 import com.acmerobotics.roadrunner.ParallelAction;
 import com.acmerobotics.roadrunner.ProfileAccelConstraint;
+import com.acmerobotics.roadrunner.SleepAction;
 import com.acmerobotics.roadrunner.TrajectoryActionBuilder;
 import com.acmerobotics.roadrunner.TranslationalVelConstraint;
 import com.acmerobotics.roadrunner.VelConstraint;
@@ -40,18 +41,18 @@ public class SeniorAuto extends LinearOpMode {
 
         //Sets roadrunner movement parameters
         speedExample = new MinVelConstraint(Arrays.asList(
-                new TranslationalVelConstraint(30), //Sets the max linear speed (inches/s)
+                new TranslationalVelConstraint(65), //Sets the max linear speed (inches/s)
                 new AngularVelConstraint(Math.toRadians(180)) //Sets the turning speed (rad/s)
         ));
 
-        accelExample = new ProfileAccelConstraint(-30, 30); //Sets the max acceleration inches/s^2
+        accelExample = new ProfileAccelConstraint(-40, 40); //Sets the max acceleration inches/s^2
 
         //Create trajectories here
         Function<TrajectoryActionBuilder, Action> movement1 = (builder -> builder
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-                .waitSeconds(3) // shoot now
+
                 .strafeToLinearHeading(new Vector2d(-50,9), Math.toRadians(95))
 
 
@@ -60,19 +61,20 @@ public class SeniorAuto extends LinearOpMode {
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-                .strafeToLinearHeading(new Vector2d(-61, 61), Math.toRadians(90))
-                .strafeToLinearHeading(new Vector2d(-54, 30), Math.toRadians(330))
+                .strafeToLinearHeading(new Vector2d(-69, 66), Math.toRadians(100))
+                .strafeToLinearHeading(new Vector2d(-62, 40), Math.toRadians(0))
+                .strafeTo(new Vector2d(-62, 9))
+                .strafeToLinearHeading(new Vector2d(-68, 9), Math.toRadians(0))
+                .waitSeconds(6.8)
 
                 .build());
         Function<TrajectoryActionBuilder, Action> movement3 = (builder -> builder
 //                Put trajectory code from MeepMeep here
 //                e.g
 
-
-                .waitSeconds(3) // shoot now
-                .strafeToLinearHeading(new Vector2d(-25,9), Math.toRadians(0))
-                .strafeToLinearHeading(new Vector2d(40,11), Math.toRadians(20))
-                .strafeToLinearHeading(new Vector2d(48,51.9), Math.toRadians(110))
+                .waitSeconds(0.5)
+                .strafeToLinearHeading(new Vector2d(40,0), Math.toRadians(0))
+                .strafeToLinearHeading(new Vector2d(40,60), Math.toRadians(20))
 
                 .build());
         Function<TrajectoryActionBuilder, Action> delay = (builder -> builder
@@ -80,7 +82,7 @@ public class SeniorAuto extends LinearOpMode {
 //                e.g
 
 
-                .waitSeconds(2)
+                .waitSeconds(3.5)
 
                 .build());
 
@@ -94,9 +96,10 @@ public class SeniorAuto extends LinearOpMode {
                         new SequentialAction( //Actions in sequence run one after another
 
                                 actions.outtakeOn,
-                                actions.Intake,
                                 actions.newMovement(delay),
                                 actions.IntakeS,
+                                new SleepAction(1),
+                                actions.Intake,
                                 actions.newMovement(movement1),
                                 actions.Intake,
                                 actions.newMovement(movement2),

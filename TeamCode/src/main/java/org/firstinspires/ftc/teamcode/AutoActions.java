@@ -41,9 +41,9 @@ public class AutoActions{
     private DcMotor Fl;
     private DcMotor Fr;
 
-    public double p= 60;
+    public double p= 215;
 
-    public double f= 15;
+    public double f= 18.28;
 
 
     public AutoActions(HardwareMap hardwareMap, MecanumDrive mecanumDrive) {
@@ -112,12 +112,12 @@ public class AutoActions{
     public Action Intake = packet ->{
 
         Bintake.setPower(-1);
-        Fintake.setPower(0.6);
+        Fintake.setPower(0.8);
         return false;
     };
     public Action IntakeS = packet ->{
         Bintake.setPower(1);
-        Fintake.setPower(0.8);
+        Fintake.setPower(1);
         return false;
     };
     public Action outtakeOn = packet ->{
@@ -127,6 +127,15 @@ public class AutoActions{
     };
     public Action outtakeOff = packet ->{
         outtake2.setVelocity(0);
+        return false;
+    };
+    public Action outtakeFast = packet ->{
+        outtake2.setVelocity(2000);
+        return false;
+    };
+    public Action expell = packet ->{
+        Bintake.setPower(-1);
+        Fintake.setPower(-1);
         return false;
     };
 
