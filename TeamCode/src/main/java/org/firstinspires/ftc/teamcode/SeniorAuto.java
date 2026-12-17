@@ -74,7 +74,7 @@ public class SeniorAuto extends LinearOpMode {
 
                 .waitSeconds(0.5)
                 .strafeToLinearHeading(new Vector2d(40,0), Math.toRadians(0))
-                .strafeToLinearHeading(new Vector2d(40,60), Math.toRadians(20))
+                .strafeToLinearHeading(new Vector2d(40,50), Math.toRadians(20))
 
                 .build());
         Function<TrajectoryActionBuilder, Action> delay = (builder -> builder
