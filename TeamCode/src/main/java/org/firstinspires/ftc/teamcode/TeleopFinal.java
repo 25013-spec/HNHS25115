@@ -27,8 +27,8 @@ public class TeleopFinal extends LinearOpMode {
     public double rotation;
     public double strafe;
 
-    public static double p = 60;
-    public static double f = 15;
+    public static double p = 215;
+    public static double f = 18.28;
     public static double targetSpeed;
 
     double FlPower = 0;

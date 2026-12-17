@@ -122,6 +122,7 @@ public class AutoActions{
     };
     public Action outtakeOn = packet ->{
         outtake2.setVelocity(2000);
+
         return false;
     };
     public Action outtakeOff = packet ->{

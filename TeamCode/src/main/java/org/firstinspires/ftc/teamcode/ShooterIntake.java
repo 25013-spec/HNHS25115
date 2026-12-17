@@ -21,8 +21,8 @@ public class ShooterIntake extends LinearOpMode {
     public static double f = 15;
     public static double targetSpeed;
 
-    //private FtcDashboard dashboard;
-   // private TelemetryPacket packet;
+    private FtcDashboard dashboard;
+    private TelemetryPacket packet;
 
 
     //Put initialization of variables here
@@ -31,8 +31,7 @@ public class ShooterIntake extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
 
         // Code here runs on initialization
-
-      //  dashboard = FtcDashboard.getInstance();
+        dashboard = FtcDashboard.getInstance();
         Fintake = hardwareMap.get(DcMotor.class, "Fintake");
         Bintake = hardwareMap.get(DcMotor.class, "Bintake");
         outtake2 = hardwareMap.get(DcMotorEx.class, "outtake2");
@@ -50,7 +49,7 @@ public class ShooterIntake extends LinearOpMode {
         //Code here run once when start is pressed
 
         while(opModeIsActive()){
-         //   packet = new TelemetryPacket();
+            packet = new TelemetryPacket();
             outtake2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, new PIDFCoefficients(p,0,0,f));
 
             if(gamepad1.a){
@@ -76,12 +75,12 @@ public class ShooterIntake extends LinearOpMode {
 
 
 
-           // outtake2.setVelocity(targetSpeed);
-          //  packet.put("targetSpeed", targetSpeed);
-           // packet.put("currentSpeed", outtake2.getVelocity());
-           // dashboard.sendTelemetryPacket(packet);
-           // telemetry.addData("Speed", outtake2.getVelocity());
-          //  telemetry.update();
+            outtake2.setVelocity(targetSpeed);
+            packet.put("targetSpeed", targetSpeed);
+            packet.put("currentSpeed", outtake2.getVelocity());
+            dashboard.sendTelemetryPacket(packet);
+            telemetry.addData("Speed", outtake2.getVelocity());
+            telemetry.update();
 
             //Code here loops after start is pressed, this is where most of your code will go
 
